@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mudanças Futuras – Lógica de Programação com Diagramas de Blocos Táteis</title>
+  <meta name="description" content="Melhorias previstas para as próximas versões do projeto de blocos táteis e do site.">
+  <script>
+    /* Remove "no-js" e aplica preferências de acessibilidade salvas, antes de a página ser desenhada */
+    document.documentElement.classList.remove("no-js");
+    try {
+      var p = JSON.parse(localStorage.getItem("acc-prefs") || "{}");
+      if (typeof p.fonte === "number") document.documentElement.style.fontSize = p.fonte + "%";
+      if (p.contraste) document.documentElement.classList.add("alto-contraste");
+      if (p.espacamento) document.documentElement.classList.add("espacamento-ampliado");
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Atalhos para pular blocos (aparecem ao pressionar TAB). Equivalem às teclas Num 1, Num 2, Num 3 e Num 4 do teclado numérico -->
+  <nav class="skip-links" aria-label="Atalhos de navegação">
+    <a href="#conteudo">Ir para o conteúdo (Num 1)</a>
+    <a href="#menu-principal">Ir para o menu (Num 2)</a>
+    <a href="#barra-acessibilidade">Ir para as ferramentas de acessibilidade (Num 3)</a>
+    <a href="#rodape">Ir para o rodapé (Num 4)</a>
+  </nav>
+
+  <!-- Barra de acessibilidade: todos os controles são <button> nativos (funcionam com TAB, ENTER e ESPAÇO) -->
+  <div class="barra-acessibilidade" id="barra-acessibilidade" tabindex="-1">
+    <div class="container">
+      <div class="acc-grupo" role="group" aria-label="Ferramentas de acessibilidade">
+        <button type="button" class="acc-btn" data-acao="fonte-menos" aria-label="Diminuir o tamanho do texto">A−</button>
+        <button type="button" class="acc-btn" data-acao="fonte-padrao" aria-label="Tamanho padrão do texto">A</button>
+        <button type="button" class="acc-btn" data-acao="fonte-mais" aria-label="Aumentar o tamanho do texto">A+</button>
+        <button type="button" class="acc-btn" data-acao="contraste" aria-pressed="false">Alto contraste</button>
+        <button type="button" class="acc-btn" data-acao="espacamento" aria-pressed="false">Espaçamento do texto</button>
+        <button type="button" class="acc-btn" data-acao="ouvir" hidden>Ouvir a página</button>
+        <button type="button" class="acc-btn" data-acao="vlibras">Libras (VLibras)</button>
+        <button type="button" class="acc-btn" data-acao="restaurar">Restaurar padrão</button>
+        <a class="acc-link" href="acessibilidade.html">Ajuda e atalhos</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Região de avisos para leitores de tela (ex.: "Alto contraste ativado") -->
+  <div id="anuncios" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">Diagramas de Blocos Táteis</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">Menu</button>
+      <nav id="menu-principal" class="site-nav" aria-label="Navegação principal">
+        <ul>
+          <li><a href="index.html">Principal</a></li>
+          <li><a href="introducao.html">Introdução à lógica</a></li>
+          <li><a href="blocos.html">Manual dos blocos</a></li>
+          <li><a href="exercicios.html">Exercícios</a></li>
+          <li><a href="downloads.html">Modelos 3D</a></li>
+          <li><a href="acessibilidade.html">Acessibilidade</a></li>
+          <li><a href="mudancas-futuras.html" aria-current="page">Mudanças futuras</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo" tabindex="-1">
+    <div class="container">
+
+      <h1>Mudanças Futuras</h1>
+
+      <p class="intro">O grupo identificou as seguintes melhorias para as próximas versões do projeto:</p>
+
+      <section aria-labelledby="melhorias">
+        <h2 id="melhorias">Melhorias previstas</h2>
+        <ul>
+          <li><strong>Acessibilidade para os tipos de daltonismo:</strong> ajustar as cores do site e das peças pintadas para que possam ser distinguidas por pessoas com os diferentes tipos de daltonismo.</li>
+          <li><strong>Leitor de imagem:</strong> oferecer a descrição das imagens do site por meio de um leitor de imagem.</li>
+          <li><strong>Inclusão de polissemia.</strong></li>
+          <li><strong>Site em letras maiúsculas:</strong> deixar todo o texto do site em letra maiúscula.</li>
+          <li><strong>Etiquetas no formato da lógica de programação:</strong> as informações das etiquetas foram escritas no formato matemático, como "R = X + 5", e precisam ser reescritas no formato computacional, usado na lógica de programação.</li>
+        </ul>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer" id="rodape" tabindex="-1">
+    <div class="container">
+      <p>Projeto de Extensão – Análise e Desenvolvimento de Sistemas – IFSP Campus Campos do Jordão.</p>
+      <p>&copy; <span id="ano-atual">2026</span>. Conteúdo educacional.</p>
+    </div>
+  </footer>
+
+  <!-- VLibras (tradutor para Libras do Governo Federal). Requer conexão com a internet. -->
+  <div vw class="enabled">
+    <div vw-access-button class="active"></div>
+    <div vw-plugin-wrapper>
+      <div class="vw-plugin-top-wrapper"></div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+  <script>
+    try { new window.VLibras.Widget("https://vlibras.gov.br/app"); } catch (e) { /* sem internet: o site continua funcionando */ }
+  </script>
+
+</body>
+</html>
